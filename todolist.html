@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고등학교 교사 업무 플래너 & 투두리스트 | EduTask High School</title>
+  <meta name="description" content="고등학교 교사를 위한 맞춤형 업무 관리, 학사 일정 D-Day, 나이스 세특 바이트 계산기, 시간표 및 투두리스트 올인원 웹 애플리케이션">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Light Mode Colors */
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-hover: #e2e8f0;
+      
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      
+      --border-color: #e2e8f0;
+      --border-focus: #3b82f6;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-text: #1d4ed8;
+
+      --accent-teal: #0d9488;
+      --accent-purple: #7c3aed;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-emerald: #059669;
+
+      /* Task Priority Colors */
+      --priority-urgent: #ef4444;
+      --priority-urgent-bg: #fef2f2;
+      --priority-high: #f97316;
+      --priority-high-bg: #fff7ed;
+      --priority-medium: #3b82f6;
+      --priority-medium-bg: #eff6ff;
+      --priority-low: #64748b;
+      --priority-low-bg: #f8fafc;
+
+      /* Category Colors */
+      --cat-class-bg: #fef3c7;
+      --cat-class-text: #92400e;
+      --cat-lesson-bg: #e0e7ff;
+      --cat-lesson-text: #3730a3;
+      --cat-eval-bg: #fae8ff;
+      --cat-eval-text: #86198f;
+      --cat-neis-bg: #dcfce7;
+      --cat-neis-text: #166534;
+      --cat-career-bg: #ffedd5;
+      --cat-career-text: #9a3412;
+      --cat-admin-bg: #e2e8f0;
+      --cat-admin-text: #334155;
+      --cat-etc-bg: #f1f5f9;
+      --cat-etc-text: #475569;
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1f2937;
+      --bg-card: #172033;
+      --bg-hover: #283548;
+
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-light: #6b7280;
+
+      --border-color: #26334d;
+      --border-focus: #60a5fa;
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-light: #1e293b;
+      --primary-text: #93c5fd;
+
+      --priority-urgent-bg: #450a0a;
+      --priority-high-bg: #431407;
+      --priority-medium-bg: #172554;
+      --priority-low-bg: #1e293b;
+
+      --cat-class-bg: #451a03;
+      --cat-class-text: #fde68a;
+      --cat-lesson-bg: #1e1b4b;
+      --cat-lesson-text: #c7d2fe;
+      --cat-eval-bg: #4a044e;
+      --cat-eval-text: #f5d0fe;
+      --cat-neis-bg: #052e16;
+      --cat-neis-text: #bbf7d0;
+      --cat-career-bg: #431407;
+      --cat-career-text: #fed7aa;
+      --cat-admin-bg: #1e293b;
+      --cat-admin-text: #cbd5e1;
+      --cat-etc-bg: #1e293b;
+      --cat-etc-text: #94a3b8;
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Layout Containers */
+    .app-header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .header-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title span.badge-role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--primary-light);
+      color: var(--primary-text);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+    }
+
+    .brand-date {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px solid #fca5a5;
+      color: #ef4444;
+    }
+    .btn-danger-outline:hover {
+      background: #fee2e2;
+    }
+
+    /* Main Container */
+    .app-main {
+      flex: 1;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* D-Day & Announcement Section */
+    .dday-section {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dday-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dday-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .dday-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .dday-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .dday-card.urgent {
+      border-left: 4px solid var(--priority-urgent);
+      background: linear-gradient(to right, var(--priority-urgent-bg), var(--bg-tertiary));
+    }
+    .dday-card.soon {
+      border-left: 4px solid var(--priority-high);
+      background: linear-gradient(to right, var(--priority-high-bg), var(--bg-tertiary));
+    }
+    .dday-card.normal {
+      border-left: 4px solid var(--primary);
+    }
+
+    .dday-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      overflow: hidden;
+    }
+
+    .dday-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-main);
+    }
+
+    .dday-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dday-badge {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .dday-card.urgent .dday-badge {
+      color: var(--priority-urgent);
+      border-color: #fca5a5;
+    }
+    .dday-card.soon .dday-badge {
+      color: var(--priority-high);
+      border-color: #fdba74;
+    }
+
+    .dday-delete-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      opacity: 0;
+      padding: 2px;
+      transition: opacity 0.15s;
+    }
+    .dday-card:hover .dday-delete-btn {
+      opacity: 1;
+    }
+    .dday-delete-btn:hover {
+      color: var(--accent-rose);
+    }
+
+    /* Overall Layout: Left Panel & Right Panel */
+    .dashboard-body {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .dashboard-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Sidebar Widgets */
+    .sidebar-widgets {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .widget-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Today's Stats & Routine */
+    .stats-progress-box {
+      margin-bottom: 1rem;
+    }
+    .stats-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    .stats-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .stat-chip {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      border: 1px solid var(--border-color);
+    }
+    .stat-chip-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+    .stat-chip-num.urgent { color: var(--priority-urgent); }
+    .stat-chip-num.done { color: var(--accent-emerald); }
+    .stat-chip-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* High School Timetable Widget */
+    .timetable-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .period-row {
+      display: flex;
+      align-items: center;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      gap: 0.6rem;
+      transition: background 0.15s ease;
+    }
+    .period-row.current-period {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .period-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 28px;
+    }
+    .period-subject {
+      flex: 1;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .period-classroom {
+      font-size: 0.725rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* NEIS Byte Counter Widget */
+    .byte-textarea {
+      width: 100%;
+      height: 90px;
+      padding: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.825rem;
+      background-color: var(--bg-tertiary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      resize: vertical;
+    }
+    .byte-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+    .byte-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .byte-limit-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.2rem 0.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+    }
+    .byte-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .byte-badge.overflow {
+      color: var(--priority-urgent);
+      font-weight: 800;
+    }
+
+    /* Random Student Picker Widget */
+    .random-picker-box {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .random-result-box {
+      margin-top: 0.6rem;
+      padding: 0.6rem;
+      text-align: center;
+      background-color: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      font-family: var(--font-mono);
+      border: 1px dashed var(--border-color);
+    }
+
+    /* Teacher Memo & Quick Clips */
+    .quick-memo-area {
+      width: 100%;
+      height: 100px;
+      padding: 0.6rem;
+      font-size: 0.8rem;
+      background-color: var(--bg-tertiary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      resize: vertical;
+    }
+
+    /* Right Main Panel: Task Controls & Tasks List */
+    .main-task-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Controls Bar */
+    .task-controls-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .search-filter-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem 0.55rem 2.2rem;
+      font-size: 0.875rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      background-color: var(--bg-card);
+    }
+
+    .filter-select {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+
+    /* Status Navigation Tabs */
+    .status-tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.6rem;
+      overflow-x: auto;
+    }
+    .status-tab {
+      background: none;
+      border: none;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .status-tab:hover {
+      color: var(--text-main);
+      background-color: var(--bg-hover);
+    }
+    .status-tab.active {
+      color: var(--primary);
+      background-color: var(--primary-light);
+      font-weight: 700;
+    }
+    .status-tab .count-badge {
+      font-size: 0.725rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-hover);
+      color: var(--text-muted);
+    }
+    .status-tab.active .count-badge {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* Category Chips Filter */
+    .category-chips {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .cat-chip {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-chip:hover {
+      border-color: var(--text-muted);
+      color: var(--text-main);
+    }
+    .cat-chip.active {
+      background-color: var(--text-main);
+      color: var(--bg-secondary);
+      border-color: var(--text-main);
+    }
+
+    /* Tasks List Area */
+    .task-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Task Card */
+    .task-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .task-card:hover {
+      border-color: var(--border-focus);
+      box-shadow: var(--shadow-md);
+    }
+    .task-card.completed {
+      opacity: 0.65;
+      background-color: var(--bg-tertiary);
+    }
+    .task-card.completed .task-title-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .task-main-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .task-checkbox {
+      margin-top: 0.2rem;
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-content-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .task-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .task-title-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .task-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Category Badges */
+    .badge-class { background-color: var(--cat-class-bg); color: var(--cat-class-text); }
+    .badge-lesson { background-color: var(--cat-lesson-bg); color: var(--cat-lesson-text); }
+    .badge-eval { background-color: var(--cat-eval-bg); color: var(--cat-eval-text); }
+    .badge-neis { background-color: var(--cat-neis-bg); color: var(--cat-neis-text); }
+    .badge-career { background-color: var(--cat-career-bg); color: var(--cat-career-text); }
+    .badge-admin { background-color: var(--cat-admin-bg); color: var(--cat-admin-text); }
+    .badge-etc { background-color: var(--cat-etc-bg); color: var(--cat-etc-text); }
+
+    /* Priority Badges */
+    .badge-priority-urgent { background-color: var(--priority-urgent-bg); color: var(--priority-urgent); border: 1px solid #fca5a5; }
+    .badge-priority-high { background-color: var(--priority-high-bg); color: var(--priority-high); border: 1px solid #fdba74; }
+    .badge-priority-medium { background-color: var(--priority-medium-bg); color: var(--priority-medium); }
+    .badge-priority-low { background-color: var(--priority-low-bg); color: var(--priority-low); }
+
+    /* Grade/Target Badge */
+    .badge-target {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    /* Due Date & D-Day Indicator */
+    .task-due-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .task-due-badge.overdue {
+      background-color: var(--priority-urgent-bg);
+      color: var(--priority-urgent);
+      border: 1px solid #fca5a5;
+    }
+    .task-due-badge.today {
+      background-color: #fef08a;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+    .task-due-badge.normal {
+      background-color: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .task-memo-preview {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      white-space: pre-wrap;
+      background-color: var(--bg-tertiary);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.2rem;
+    }
+
+    /* Subtasks Checklist inside Task */
+    .subtasks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      padding-left: 0.5rem;
+      border-left: 2px solid var(--border-color);
+    }
+    .subtask-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+    .subtask-item.done span {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+    .subtask-checkbox {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-teal);
+    }
+
+    /* Task Action Buttons */
+    .task-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.15rem;
+      color: var(--text-light);
+      transition: color 0.15s ease, transform 0.15s ease;
+      padding: 0.2rem;
+    }
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+    .star-btn.starred {
+      color: #eab308;
+    }
+
+    .icon-action-btn {
+      background: none;
+      border: none;
+      padding: 0.35rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .icon-action-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-main);
+    }
+    .icon-action-btn.delete-btn:hover {
+      background-color: #fee2e2;
+      color: #ef4444;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .empty-icon {
+      font-size: 2.5rem;
+      color: var(--text-light);
+    }
+    .empty-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .empty-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      max-width: 400px;
+    }
+
+    /* Native Modal Dialogs */
+    dialog {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+      padding: 0;
+      max-width: 600px;
+      width: 90vw;
+      margin: auto;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+    }
+    .modal-close-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.875rem;
+      font-family: inherit;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      background-color: var(--bg-card);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* Template Quick Buttons */
+    .template-chips-wrap {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+    .template-chip {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .template-chip:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      padding: 1rem 1.4rem;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      border-bottom-left-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .toast {
+      background-color: var(--text-main);
+      color: var(--bg-secondary);
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: toastSlideUp 0.25s ease-out;
+    }
+    @keyframes toastSlideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .app-header, .sidebar-widgets, .task-controls-card, .btn, .dday-header button, .dday-delete-btn, .task-card-actions, .toast-container {
+        display: none !important;
+      }
+      .dashboard-body {
+        grid-template-columns: 1fr !important;
+      }
+      .dday-section, .task-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-header {
+        display: block !important;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #000;
+        padding-bottom: 0.5rem;
+      }
+    }
+    .print-header {
+      display: none;
+    }
+
+    /* SVG Icon Helpers */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden Print Header -->
+  <div class="print-header">
+    <h1 style="font-size: 1.5rem; font-weight: 800;">고등학교 교사 주간 업무 & 할 일 목록</h1>
+    <p id="printDate" style="font-size: 0.85rem; color: #555;"></p>
+  </div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="logo-badge">高</div>
+        <div>
+          <div class="brand-title">
+            EduTask High
+            <span class="badge-role">고등학교 교사용</span>
+          </div>
+          <div class="brand-date" id="currentDateDisplay">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openNewTaskBtn" title="새 할 일 추가 (단축키: N)">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          할 일 등록
+        </button>
+
+        <button class="btn btn-outline" id="printBtn" title="할 일 목록 인쇄 / PDF 저장">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          인쇄
+        </button>
+
+        <button class="btn btn-outline" id="openExportModalBtn" title="데이터 백업 및 복원">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          백업/복원
+        </button>
+
+        <button class="btn btn-outline btn-icon" id="themeToggleBtn" title="다크/라이트 모드 전환">
+          <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <button class="btn btn-outline btn-icon" id="helpModalBtn" title="단축키 및 도움말">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    
+    <!-- Top D-Day Section -->
+    <section class="dday-section">
+      <div class="dday-header">
+        <div class="section-title">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          학사 일정 & 나이스 마감 D-Day
+        </div>
+        <button class="btn btn-outline" id="openAddDDayBtn" style="padding: 0.3rem 0.6rem; font-size: 0.78rem;">
+          + D-Day 추가
+        </button>
+      </div>
+      <div class="dday-grid" id="ddayGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Dashboard Main Grid: Left Sidebar & Right Task Area -->
+    <div class="dashboard-body">
+      
+      <!-- Left Sidebar Column -->
+      <aside class="sidebar-widgets">
+        
+        <!-- Task Progress & Summary Widget -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              오늘의 업무 진행률
+            </div>
+          </div>
+          <div class="stats-progress-box">
+            <div class="stats-progress-label">
+              <span>완료 현황</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="stats-chips">
+            <div class="stat-chip">
+              <div class="stat-chip-num" id="statTotalCount">0</div>
+              <div class="stat-chip-label">전체 할 일</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-num urgent" id="statUrgentCount">0</div>
+              <div class="stat-chip-label">오늘/긴급</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-chip-num done" id="statDoneCount">0</div>
+              <div class="stat-chip-label">완료됨</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- High School Timetable Widget -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              오늘의 수업 시간표
+            </div>
+            <button class="btn btn-outline" id="editTimetableBtn" style="padding: 0.2rem 0.4rem; font-size: 0.72rem;">수정</button>
+          </div>
+          <div class="timetable-grid" id="timetableList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Daily Teacher Routine Checklist -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              교무 일일 루틴
+            </div>
+            <button class="btn btn-outline" id="resetRoutineBtn" style="padding: 0.2rem 0.4rem; font-size: 0.72rem;" title="루틴 체크 초기화">초기화</button>
+          </div>
+          <div id="routineList" style="display: flex; flex-direction: column; gap: 0.45rem;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- NEIS Byte Counter Widget (교사용 세특/행발 글자수 & 바이트 계산기) -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              나이스(NEIS) 세특 바이트 계산기
+            </div>
+          </div>
+          <textarea class="byte-textarea" id="byteInput" placeholder="생기부 세특/창체/행발 문구를 입력하여 바이트를 검사하세요..."></textarea>
+          <div class="byte-stats-row">
+            <div>
+              기준: 
+              <select class="byte-limit-select" id="byteLimitSelect">
+                <option value="1500">과목별 세특 (1,500 Byte / 500자)</option>
+                <option value="1500">개인별 세특 (1,500 Byte / 500자)</option>
+                <option value="1500">자율활동 (1,500 Byte / 500자)</option>
+                <option value="2100">진로활동 (2,100 Byte / 700자)</option>
+                <option value="1500">행동특성 (1,500 Byte / 500자)</option>
+              </select>
+            </div>
+            <div>
+              <span id="charCount">0</span>자 / 
+              <span class="byte-badge" id="byteCount">0</span> Byte
+            </div>
+          </div>
+        </div>
+
+        <!-- Random Picker (발표자/학생 추첨기) -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="1"></circle><circle cx="7" cy="7" r="1"></circle><circle cx="17" cy="17" r="1"></circle></svg>
+              수업 발표자 랜덤 뽑기
+            </div>
+          </div>
+          <div class="random-picker-box">
+            <input type="number" id="randomMin" class="form-input" value="1" style="width: 60px; padding: 0.35rem;" title="시작 번호">
+            <span>번 ~</span>
+            <input type="number" id="randomMax" class="form-input" value="28" style="width: 60px; padding: 0.35rem;" title="끝 번호">
+            <span>번</span>
+            <button class="btn btn-primary" id="pickRandomBtn" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">추첨</button>
+          </div>
+          <div class="random-result-box" id="randomResult">
+            🎲 추첨 대기중
+          </div>
+        </div>
+
+        <!-- Quick Memo Widget -->
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="section-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              조·종례 전달사항 메모
+            </div>
+            <button class="btn btn-outline" id="copyMemoBtn" style="padding: 0.2rem 0.4rem; font-size: 0.72rem;">복사</button>
+          </div>
+          <textarea class="quick-memo-area" id="quickMemoInput" placeholder="오늘 조례/종례 시 학생들에게 전달할 공지사항을 메모하세요..."></textarea>
+        </div>
+
+      </aside>
+
+      <!-- Right Main Task Column -->
+      <section class="main-task-panel">
+        
+        <!-- Controls & Filters Card -->
+        <div class="task-controls-card">
+          
+          <!-- Search & Selects Row -->
+          <div class="search-filter-row">
+            <div class="search-input-wrap">
+              <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="taskSearchInput" class="search-input" placeholder="업무명, 상세 메모, 태그 검색... (단축키: /)">
+            </div>
+
+            <select id="gradeFilterSelect" class="filter-select">
+              <option value="all">전체 대상 학년</option>
+              <option value="1학년">1학년</option>
+              <option value="2학년">2학년</option>
+              <option value="3학년">3학년 (대입)</option>
+              <option value="담임반">담임반</option>
+              <option value="교무부">교무/행정부서</option>
+            </select>
+
+            <select id="priorityFilterSelect" class="filter-select">
+              <option value="all">전체 중요도</option>
+              <option value="urgent">🔴 긴급/중요</option>
+              <option value="high">🟠 높음</option>
+              <option value="medium">🔵 보통</option>
+              <option value="low">⚪ 낮음</option>
+            </select>
+
+            <select id="sortSelect" class="filter-select">
+              <option value="dueDate">마감일 빠른순</option>
+              <option value="priority">중요도 높은순</option>
+              <option value="createdAt">최신 등록순</option>
+              <option value="title">가나다순</option>
+            </select>
+          </div>
+
+          <!-- Status Tabs -->
+          <div class="status-tabs" id="statusTabs">
+            <button class="status-tab active" data-status="all">
+              전체 <span class="count-badge" id="tabCountAll">0</span>
+            </button>
+            <button class="status-tab" data-status="today">
+              오늘 할 일 <span class="count-badge" id="tabCountToday">0</span>
+            </button>
+            <button class="status-tab" data-status="pending">
+              진행 중 <span class="count-badge" id="tabCountPending">0</span>
+            </button>
+            <button class="status-tab" data-status="starred">
+              중요(별표) ⭐ <span class="count-badge" id="tabCountStarred">0</span>
+            </button>
+            <button class="status-tab" data-status="completed">
+              완료됨 <span class="count-badge" id="tabCountCompleted">0</span>
+            </button>
+          </div>
+
+          <!-- Category Chips -->
+          <div class="category-chips" id="categoryChips">
+            <button class="cat-chip active" data-category="all">전체 영역</button>
+            <button class="cat-chip" data-category="class">🏫 학급경영·담임</button>
+            <button class="cat-chip" data-category="lesson">📚 교과수업·진도</button>
+            <button class="cat-chip" data-category="eval">📝 평가·성적·세특</button>
+            <button class="cat-chip" data-category="neis">📋 생활기록부</button>
+            <button class="cat-chip" data-category="career">🎓 진학·입시지도</button>
+            <button class="cat-chip" data-category="admin">📑 행정·공문</button>
+            <button class="cat-chip" data-category="etc">☕ 기타·교직</button>
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list-container" id="taskListContainer">
+          <!-- Rendered by JS -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Task Edit / Add Native Modal Dialog -->
+  <dialog id="taskDialog">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalDialogTitle">새 교무 할 일 등록</h3>
+      <button class="modal-close-btn" id="closeTaskDialogBtn">&times;</button>
+    </div>
+    <form id="taskForm">
+      <div class="modal-body">
+        <input type="hidden" id="editTaskId">
+
+        <!-- Quick Templates -->
+        <div class="form-group">
+          <label class="form-label">고교 교사 자주 쓰는 템플릿 빠른 입력:</label>
+          <div class="template-chips-wrap">
+            <button type="button" class="template-chip" data-tmpl="exam">지필평가 출제 & 이원목적분류표</button>
+            <button type="button" class="template-chip" data-tmpl="neis-setk">과목별 세부능력및특기사항 입력</button>
+            <button type="button" class="template-chip" data-tmpl="susi">고3 수시 원서 지원 상담 및 검토</button>
+            <button type="button" class="template-chip" data-tmpl="eval-record">수행평가 채점 및 학생 확인</button>
+            <button type="button" class="template-chip" data-tmpl="counsel">학부모 및 학생 진로 상담 주간</button>
+            <button type="button" class="template-chip" data-tmpl="doc">기안문 작성 및 내부결재 상신</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="taskTitleInput">업무 제목 *</label>
+          <input type="text" id="taskTitleInput" class="form-input" placeholder="예: 2학기 중간고사 문항 출제 및 교과협의회 검토" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="taskCategorySelect">업무 영역 (카테고리)</label>
+            <select id="taskCategorySelect" class="form-select">
+              <option value="class">🏫 학급경영·담임</option>
+              <option value="lesson">📚 교과수업·진도</option>
+              <option value="eval">📝 평가·성적·세특</option>
+              <option value="neis">📋 생활기록부</option>
+              <option value="career">🎓 진학·입시지도</option>
+              <option value="admin">📑 행정·공문</option>
+              <option value="etc">☕ 기타·교직</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="taskPrioritySelect">중요도 / 긴급성</label>
+            <select id="taskPrioritySelect" class="form-select">
+              <option value="urgent">🔴 긴급/중요 (마감 임박/공문)</option>
+              <option value="high">🟠 높음 (주요 학사 일정)</option>
+              <option value="medium" selected>🔵 보통</option>
+              <option value="low">⚪ 낮음</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="taskDueDateInput">마감일</label>
+            <input type="date" id="taskDueDateInput" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="taskTargetSelect">대상 학년/부서</label>
+            <select id="taskTargetSelect" class="form-select">
+              <option value="공통">공통</option>
+              <option value="1학년">1학년</option>
+              <option value="2학년">2학년</option>
+              <option value="3학년">3학년</option>
+              <option value="담임반">담임반</option>
+              <option value="교무부">교무부</option>
+              <option value="연구부">연구부</option>
+              <option value="학생안전부">학생안전부</option>
+              <option value="진로진학부">진로진학부</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="taskMemoInput">상세 메모 & 지침</label>
+          <textarea id="taskMemoInput" class="form-textarea" rows="3" placeholder="필요 서류, 협의 내용, 유의사항 등을 기재하세요."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">체크리스트 (세부 할 일 분할)</label>
+          <div id="subtaskInputsContainer" style="display: flex; flex-direction: column; gap: 0.35rem;">
+            <!-- Subtask inputs dynamic -->
+          </div>
+          <button type="button" class="btn btn-outline" id="addSubtaskFieldBtn" style="margin-top: 0.35rem; padding: 0.3rem 0.6rem; font-size: 0.78rem; align-self: flex-start;">
+            + 세부 체크리스트 추가
+          </button>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelTaskDialogBtn">취소</button>
+        <button type="submit" class="btn btn-primary">저장 완료</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add D-Day Native Modal Dialog -->
+  <dialog id="ddayDialog">
+    <div class="modal-header">
+      <h3 class="modal-title">학사 일정 D-Day 추가</h3>
+      <button class="modal-close-btn" id="closeDDayDialogBtn">&times;</button>
+    </div>
+    <form id="ddayForm">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="ddayTitleInput">일정 / 마감 항목명 *</label>
+          <input type="text" id="ddayTitleInput" class="form-input" placeholder="예: 2학기 1차 지필평가 출제 마감" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ddayDateInput">마감 날짜 *</label>
+          <input type="date" id="ddayDateInput" class="form-input" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelDDayDialogBtn">취소</button>
+        <button type="submit" class="btn btn-primary">D-Day 등록</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Timetable Edit Modal Dialog -->
+  <dialog id="timetableDialog">
+    <div class="modal-header">
+      <h3 class="modal-title">시간표 편집</h3>
+      <button class="modal-close-btn" id="closeTimetableDialogBtn">&times;</button>
+    </div>
+    <form id="timetableForm">
+      <div class="modal-body" id="timetableEditList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <!-- Inputs for 1st ~ 7th periods -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelTimetableDialogBtn">취소</button>
+        <button type="submit" class="btn btn-primary">시간표 저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Backup / Restore Modal Dialog -->
+  <dialog id="exportModal">
+    <div class="modal-header">
+      <h3 class="modal-title">데이터 백업 및 복원 (JSON)</h3>
+      <button class="modal-close-btn" id="closeExportModalBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        교무실 PC를 옮기거나 데이터를 안전하게 백업하고 싶을 때 파일로 내보내거나 불러올 수 있습니다.
+      </p>
+      
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem;">
+        <button class="btn btn-primary" id="downloadBackupBtn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          JSON 백업 파일 다운로드
+        </button>
+
+        <label class="btn btn-outline" style="cursor: pointer;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          백업 파일 불러오기
+          <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+        </label>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin: 0.75rem 0;">
+
+      <div>
+        <label class="form-label" style="color: var(--priority-urgent);">데이터 초기화</label>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+          모든 할 일 데이터를 고등학교 교사 기본 샘플 데이터로 되돌립니다.
+        </p>
+        <button class="btn btn-danger-outline" id="resetSampleDataBtn">고교 교사 기본 샘플 데이터로 복구</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelExportModalBtn">닫기</button>
+    </div>
+  </dialog>
+
+  <!-- Help & Shortcuts Modal -->
+  <dialog id="helpDialog">
+    <div class="modal-header">
+      <h3 class="modal-title">키보드 단축키 & 이용 안내</h3>
+      <button class="modal-close-btn" id="closeHelpDialogBtn">&times;</button>
+    </div>
+    <div class="modal-body" style="font-size: 0.875rem;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.5rem 0; font-weight: 600;">새 할 일 등록</td>
+            <td style="text-align: right;"><kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">N</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.5rem 0; font-weight: 600;">업무 검색</td>
+            <td style="text-align: right;"><kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">/</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.5rem 0; font-weight: 600;">다크 모드 전환</td>
+            <td style="text-align: right;"><kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">D</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-color);">
+            <td style="padding: 0.5rem 0; font-weight: 600;">인쇄 모드 (출력용)</td>
+            <td style="text-align: right;"><kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">P</kbd> or <kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">Ctrl + P</kbd></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.5rem 0; font-weight: 600;">창 닫기</td>
+            <td style="text-align: right;"><kbd style="background: var(--bg-tertiary); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid var(--border-color); font-family: var(--font-mono);">ESC</kbd></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 1rem; background-color: var(--primary-light); padding: 0.75rem; border-radius: var(--radius-md); font-size: 0.8rem; color: var(--primary-text);">
+        💡 <strong>팁:</strong> 본 프로그램은 서버 없이 웹 브라우저의 안전한 로컬 저장소(localStorage)에 실시간으로 데이터가 저장됩니다. 외부 유출 염려 없이 안심하고 교무 업무를 관리하세요.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="confirmHelpDialogBtn">확인</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Message Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      // --- High School Initial Sample Data ---
+      const SAMPLE_TASKS = [
+        {
+          id: 'task-1',
+          title: '2학기 1차 지필평가(중간고사) 출제 및 이원목적분류표 작성',
+          category: 'eval',
+          priority: 'urgent',
+          dueDate: getOffsetDateString(7),
+          target: '2학년',
+          memo: '선택형 22문항(70점) + 서·논술형 4문항(30점). 교과협의회 공동 출제 및 교차검토 완료 후 교무부 제출 필수.',
+          starred: true,
+          completed: false,
+          subtasks: [
+            { id: 'st-1', text: '1차 문항 출제 및 정답표 작성', done: true },
+            { id: 'st-2', text: '교과협의회 2인 이상 교차검토 및 오탈자 확인', done: false },
+            { id: 'st-3', text: '이원목적분류표 작성 및 평가계 결재 상신', done: false }
+          ],
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'task-2',
+          title: '고3 대입 수시 원서접수 전 6월/9월 모평 분석 및 학생 상담',
+          category: 'career',
+          priority: 'urgent',
+          dueDate: getOffsetDateString(10),
+          target: '3학년',
+          memo: '수시 6회 지원 카드 최종 점검 (학생부종합 3개, 학생부교과 2개, 논술 1개 등). 담임 상담 기록 나이스 누가기록 반영.',
+          starred: true,
+          completed: false,
+          subtasks: [
+            { id: 'st-4', text: '모의고사 환산점수 및 대학별 수능최저 충족 여부 체크', done: true },
+            { id: 'st-5', text: '담임-학생 1:1 심층 진학 상담', done: false },
+            { id: 'st-6', text: '학부모 동의 및 원서접수 사이트 확인', done: false }
+          ],
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'task-3',
+          title: '1학기 교과세특(세부능력 및 특기사항) 나이스 최종 마감 입력',
+          category: 'neis',
+          priority: 'high',
+          dueDate: getOffsetDateString(4),
+          target: '공통',
+          memo: '과목당 500자(1,500 Byte) 제한 준수. 탐구활동, 발표, 프로젝트 참여 내용 중심 기록. 금지어(공인어학성적, 외부수상 등) 필터링 확인.',
+          starred: true,
+          completed: false,
+          subtasks: [
+            { id: 'st-7', text: '1반(30명) 수업 활동 관찰기록 세특 입력', done: true },
+            { id: 'st-8', text: '2반(29명) 수업 활동 관찰기록 세특 입력', done: true },
+            { id: 'st-9', text: '3반(28명) 세특 최종 검토 및 마감', done: false }
+          ],
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'task-4',
+          title: '담임 학급 2학기 자리배치 및 1인 1역 자치 역할 재배정',
+          category: 'class',
+          priority: 'medium',
+          dueDate: getOffsetDateString(2),
+          target: '담임반',
+          memo: '시력 저하 학생 앞자리 배려, 청소구역 분담표 교실 뒤편 게시 및 학급비 잔액 공지.',
+          starred: false,
+          completed: false,
+          subtasks: [
+            { id: 'st-10', text: '자리배치도 출력 후 교탁 부착', done: false },
+            { id: 'st-11', text: '1인 1역 담당 학생 확인 및 점검표 부착', done: false }
+          ],
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'task-5',
+          title: '수행평가 2차(탐구 보고서 발표) 채점 및 학생 이의신청 확인',
+          category: 'eval',
+          priority: 'high',
+          dueDate: getOffsetDateString(14),
+          target: '1학년',
+          memo: '루브릭 채점 기준표에 따라 채점표 작성 후 학생 본인 서명 및 점수 공개.',
+          starred: false,
+          completed: false,
+          subtasks: [],
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'task-6',
+          title: '2학기 현장체험학습 및 동아리활동 예산 품의 (K-에듀파인)',
+          category: 'admin',
+          priority: 'medium',
+          dueDate: getOffsetDateString(5),
+          target: '교무부',
+          memo: '에듀파인 품의 작성, 행정실 예산 과목 확인 후 교감/교장 결재 상신.',
+          starred: false,
+          completed: true,
+          subtasks: [],
+          createdAt: new Date().toISOString()
+        }
+      ];
+
+      const SAMPLE_DDAYS = [
+        { id: 'dd-1', title: '2학기 중간고사 출제 마감', date: getOffsetDateString(7) },
+        { id: 'dd-2', title: '대입 수시 원서접수 마감', date: getOffsetDateString(18) },
+        { id: 'dd-3', title: '9월 전국연합학력평가', date: getOffsetDateString(12) },
+        { id: 'dd-4', title: '나이스 1학기 생기부 마감', date: getOffsetDateString(28) }
+      ];
+
+      const DEFAULT_TIMETABLE = [
+        { period: 1, subject: '공통국어', classroom: '1-3반', time: '08:50 ~ 09:40' },
+        { period: 2, subject: '문학', classroom: '2-1반', time: '09:50 ~ 10:40' },
+        { period: 3, subject: '심화국어', classroom: '3-4반', time: '10:50 ~ 11:40' },
+        { period: 4, subject: '공강/교재연구', classroom: '교무실', time: '11:50 ~ 12:40' },
+        { period: 5, subject: '문학', classroom: '2-3반', time: '13:40 ~ 14:30' },
+        { period: 6, subject: '창체(동아리)', classroom: '도서관', time: '14:40 ~ 15:30' },
+        { period: 7, subject: '종례 및 청소지도', classroom: '담임반', time: '15:40 ~ 16:30' }
+      ];
+
+      const DEFAULT_ROUTINES = [
+        { id: 'rt-1', text: '아침 조례 및 NEIS 출결 마감 체크', done: false },
+        { id: 'rt-2', text: '오늘 수업 준비물 및 PPT/학습지 인쇄 확인', done: true },
+        { id: 'rt-3', text: '점심 급식 지도 및 교내 순회', done: false },
+        { id: 'rt-4', text: 'K-에듀파인 및 공문서 접수함 확인', done: false },
+        { id: 'rt-5', text: '종례, 청소 구역 점검 및 하교 지도', done: false },
+        { id: 'rt-6', text: '수업 일지 및 학생 상담 누가기록 메모', done: false }
+      ];
+
+      // Helper function for offset date string YYYY-MM-DD
+      function getOffsetDateString(daysOffset) {
+        const d = new Date();
+        d.setDate(d.getDate() + daysOffset);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      // --- App State Management ---
+      let tasks = loadData('edutask_tasks', SAMPLE_TASKS);
+      let ddays = loadData('edutask_ddays', SAMPLE_DDAYS);
+      let timetable = loadData('edutask_timetable', DEFAULT_TIMETABLE);
+      let routines = loadData('edutask_routines', DEFAULT_ROUTINES);
+      let quickMemo = localStorage.getItem('edutask_quickmemo') || '1. 오늘 7교시 화재대피 소방훈련 실시 (운동장 집결)\n2. 방과후 야간자율학습 희망자 신청서 마감 (17:00까지)';
+      let currentFilterStatus = 'all';
+      let currentCategory = 'all';
+      let currentGrade = 'all';
+      let currentPriority = 'all';
+      let currentSort = 'dueDate';
+      let searchQuery = '';
+
+      function loadData(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          console.error('Error loading localStorage key', key, e);
+          return fallback;
+        }
+      }
+
+      function saveData(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {
+          console.error('Error saving localStorage key', key, e);
+        }
+      }
+
+      // --- Category Metadata ---
+      const CATEGORIES = {
+        class: { label: '학급경영·담임', icon: '🏫', badgeClass: 'badge-class' },
+        lesson: { label: '교과수업·진도', icon: '📚', badgeClass: 'badge-lesson' },
+        eval: { label: '평가·성적·세특', icon: '📝', badgeClass: 'badge-eval' },
+        neis: { label: '생활기록부', icon: '📋', badgeClass: 'badge-neis' },
+        career: { label: '진학·입시지도', icon: '🎓', badgeClass: 'badge-career' },
+        admin: { label: '행정·공문', icon: '📑', badgeClass: 'badge-admin' },
+        etc: { label: '기타·교직', icon: '☕', badgeClass: 'badge-etc' }
+      };
+
+      const PRIORITIES = {
+        urgent: { label: '긴급/중요', badgeClass: 'badge-priority-urgent', weight: 4 },
+        high: { label: '높음', badgeClass: 'badge-priority-high', weight: 3 },
+        medium: { label: '보통', badgeClass: 'badge-priority-medium', weight: 2 },
+        low: { label: '낮음', badgeClass: 'badge-priority-low', weight: 1 }
+      };
+
+      // --- DOM Elements ---
+      const currentDateDisplay = document.getElementById('currentDateDisplay');
+      const printDate = document.getElementById('printDate');
+      const ddayGrid = document.getElementById('ddayGrid');
+      const taskListContainer = document.getElementById('taskListContainer');
+      const taskSearchInput = document.getElementById('taskSearchInput');
+      const gradeFilterSelect = document.getElementById('gradeFilterSelect');
+      const priorityFilterSelect = document.getElementById('priorityFilterSelect');
+      const sortSelect = document.getElementById('sortSelect');
+      const statusTabs = document.getElementById('statusTabs');
+      const categoryChips = document.getElementById('categoryChips');
+
+      const statTotalCount = document.getElementById('statTotalCount');
+      const statUrgentCount = document.getElementById('statUrgentCount');
+      const statDoneCount = document.getElementById('statDoneCount');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressBarFill = document.getElementById('progressBarFill');
+
+      const timetableList = document.getElementById('timetableList');
+      const routineList = document.getElementById('routineList');
+      const resetRoutineBtn = document.getElementById('resetRoutineBtn');
+      const editTimetableBtn = document.getElementById('editTimetableBtn');
+
+      const byteInput = document.getElementById('byteInput');
+      const byteLimitSelect = document.getElementById('byteLimitSelect');
+      const charCount = document.getElementById('charCount');
+      const byteCount = document.getElementById('byteCount');
+
+      const randomMin = document.getElementById('randomMin');
+      const randomMax = document.getElementById('randomMax');
+      const pickRandomBtn = document.getElementById('pickRandomBtn');
+      const randomResult = document.getElementById('randomResult');
+
+      const quickMemoInput = document.getElementById('quickMemoInput');
+      const copyMemoBtn = document.getElementById('copyMemoBtn');
+
+      // Modals
+      const taskDialog = document.getElementById('taskDialog');
+      const openNewTaskBtn = document.getElementById('openNewTaskBtn');
+      const closeTaskDialogBtn = document.getElementById('closeTaskDialogBtn');
+      const cancelTaskDialogBtn = document.getElementById('cancelTaskDialogBtn');
+      const taskForm = document.getElementById('taskForm');
+      const modalDialogTitle = document.getElementById('modalDialogTitle');
+      const editTaskId = document.getElementById('editTaskId');
+      const taskTitleInput = document.getElementById('taskTitleInput');
+      const taskCategorySelect = document.getElementById('taskCategorySelect');
+      const taskPrioritySelect = document.getElementById('taskPrioritySelect');
+      const taskDueDateInput = document.getElementById('taskDueDateInput');
+      const taskTargetSelect = document.getElementById('taskTargetSelect');
+      const taskMemoInput = document.getElementById('taskMemoInput');
+      const subtaskInputsContainer = document.getElementById('subtaskInputsContainer');
+      const addSubtaskFieldBtn = document.getElementById('addSubtaskFieldBtn');
+
+      const ddayDialog = document.getElementById('ddayDialog');
+      const openAddDDayBtn = document.getElementById('openAddDDayBtn');
+      const closeDDayDialogBtn = document.getElementById('closeDDayDialogBtn');
+      const cancelDDayDialogBtn = document.getElementById('cancelDDayDialogBtn');
+      const ddayForm = document.getElementById('ddayForm');
+      const ddayTitleInput = document.getElementById('ddayTitleInput');
+      const ddayDateInput = document.getElementById('ddayDateInput');
+
+      const timetableDialog = document.getElementById('timetableDialog');
+      const timetableForm = document.getElementById('timetableForm');
+      const timetableEditList = document.getElementById('timetableEditList');
+      const closeTimetableDialogBtn = document.getElementById('closeTimetableDialogBtn');
+      const cancelTimetableDialogBtn = document.getElementById('cancelTimetableDialogBtn');
+
+      const exportModal = document.getElementById('exportModal');
+      const openExportModalBtn = document.getElementById('openExportModalBtn');
+      const closeExportModalBtn = document.getElementById('closeExportModalBtn');
+      const cancelExportModalBtn = document.getElementById('cancelExportModalBtn');
+      const downloadBackupBtn = document.getElementById('downloadBackupBtn');
+      const importJsonInput = document.getElementById('importJsonInput');
+      const resetSampleDataBtn = document.getElementById('resetSampleDataBtn');
+
+      const helpDialog = document.getElementById('helpDialog');
+      const helpModalBtn = document.getElementById('helpModalBtn');
+      const closeHelpDialogBtn = document.getElementById('closeHelpDialogBtn');
+      const confirmHelpDialogBtn = document.getElementById('confirmHelpDialogBtn');
+
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const printBtn = document.getElementById('printBtn');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // --- Initialization ---
+      function init() {
+        initTheme();
+        initDate();
+        renderDDays();
+        renderTimetable();
+        renderRoutines();
+        renderTasks();
+        initByteCounter();
+        initQuickMemo();
+        attachEventListeners();
+      }
+
+      // --- Date Header ---
+      function initDate() {
+        const now = new Date();
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]}요일)`;
+        currentDateDisplay.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> ${dateStr}`;
+        if (printDate) printDate.textContent = `출력 일시: ${dateStr}`;
+      }
+
+      // --- Theme Toggle ---
+      function initTheme() {
+        const savedTheme = localStorage.getItem('edutask_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(savedTheme);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('edutask_theme', theme);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        showToast(next === 'dark' ? '🌙 다크 모드로 전환되었습니다.' : '☀️ 라이트 모드로 전환되었습니다.');
+      }
+
+      // --- Toast Notification ---
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = message;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          toast.style.transition = 'all 0.3s ease';
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      // --- D-Day Calculation & Rendering ---
+      function calculateDDay(targetDateStr) {
+        if (!targetDateStr) return { text: '미정', diff: 999, status: 'normal' };
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(targetDateStr);
+        target.setHours(0, 0, 0, 0);
+        
+        const diffTime = target.getTime() - today.getTime();
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 0) {
+          return { text: 'D-Day', diff: 0, status: 'urgent' };
+        } else if (diffDays > 0) {
+          return {
+            text: `D-${diffDays}`,
+            diff: diffDays,
+            status: diffDays <= 3 ? 'urgent' : diffDays <= 7 ? 'soon' : 'normal'
+          };
+        } else {
+          return {
+            text: `D+${Math.abs(diffDays)}`,
+            diff: diffDays,
+            status: 'urgent'
+          };
+        }
+      }
+
+      function renderDDays() {
+        if (!ddays || ddays.length === 0) {
+          ddayGrid.innerHTML = `<div style="grid-column: 1/-1; font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 0.5rem;">등록된 학사 D-Day 일정이 없습니다. [+ D-Day 추가]를 눌러 등록해보세요.</div>`;
+          return;
+        }
+
+        // Sort by closest date
+        const sorted = [...ddays].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+        ddayGrid.innerHTML = sorted.map(item => {
+          const ddayInfo = calculateDDay(item.date);
+          return `
+            <div class="dday-card ${ddayInfo.status}">
+              <div class="dday-info">
+                <span class="dday-name" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
+                <span class="dday-date">${item.date}</span>
+              </div>
+              <div class="dday-badge">${ddayInfo.text}</div>
+              <button class="dday-delete-btn" data-id="${item.id}" title="D-Day 삭제">&times;</button>
+            </div>
+          `;
+        }).join('');
+
+        ddayGrid.querySelectorAll('.dday-delete-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            ddays = ddays.filter(d => d.id !== id);
+            saveData('edutask_ddays', ddays);
+            renderDDays();
+            showToast('D-Day 일정이 삭제되었습니다.');
+          });
+        });
+      }
+
+      // --- Timetable & Routines ---
+      function renderTimetable() {
+        timetableList.innerHTML = timetable.map(item => `
+          <div class="period-row">
+            <span class="period-num">${item.period}교시</span>
+            <span class="period-subject">${escapeHtml(item.subject)}</span>
+            <span class="period-classroom">${escapeHtml(item.classroom)}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderRoutines() {
+        routineList.innerHTML = routines.map(item => `
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; cursor: pointer;">
+            <input type="checkbox" class="subtask-checkbox" data-routine-id="${item.id}" ${item.done ? 'checked' : ''}>
+            <span style="${item.done ? 'text-decoration: line-through; color: var(--text-light);' : 'color: var(--text-main);'}">${escapeHtml(item.text)}</span>
+          </label>
+        `).join('');
+
+        routineList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = e.target.getAttribute('data-routine-id');
+            const target = routines.find(r => r.id === id);
+            if (target) {
+              target.done = e.target.checked;
+              saveData('edutask_routines', routines);
+              renderRoutines();
+            }
+          });
+        });
+      }
+
+      // --- NEIS Byte Calculator ---
+      function initByteCounter() {
+        function calculateBytes() {
+          const text = byteInput.value;
+          const limit = parseInt(byteLimitSelect.value, 10);
+          
+          let bytes = 0;
+          let chars = text.length;
+
+          // Korean NEIS Standard byte calculation (한글 3바이트, 영문/숫자/기호 1바이트, 줄바꿈 \r\n 2바이트 처리)
+          for (let i = 0; i < text.length; i++) {
+            const code = text.charCodeAt(i);
+            if (text[i] === '\n') {
+              bytes += 2; // NEIS treats CRLF as 2 bytes
+            } else if (code > 127) {
+              bytes += 3; // Korean UTF-8 / NEIS 3-byte system
+            } else {
+              bytes += 1;
+            }
+          }
+
+          charCount.textContent = chars.toLocaleString();
+          byteCount.textContent = `${bytes.toLocaleString()} / ${limit.toLocaleString()}`;
+
+          if (bytes > limit) {
+            byteCount.className = 'byte-badge overflow';
+          } else {
+            byteCount.className = 'byte-badge';
+          }
+        }
+
+        byteInput.addEventListener('input', calculateBytes);
+        byteLimitSelect.addEventListener('change', calculateBytes);
+      }
+
+      // --- Random Picker ---
+      function initRandomPicker() {
+        pickRandomBtn.addEventListener('click', () => {
+          const min = parseInt(randomMin.value, 10) || 1;
+          const max = parseInt(randomMax.value, 10) || 30;
+          if (min > max) {
+            showToast('⚠️ 시작 번호가 끝 번호보다 큽니다.');
+            return;
+          }
+
+          randomResult.textContent = '🎲 추첨 중...';
+          let counter = 0;
+          const interval = setInterval(() => {
+            const temp = Math.floor(Math.random() * (max - min + 1)) + min;
+            randomResult.textContent = `🎯 ${temp} 번`;
+            counter++;
+            if (counter > 10) {
+              clearInterval(interval);
+              const finalVal = Math.floor(Math.random() * (max - min + 1)) + min;
+              randomResult.innerHTML = `🎉 <strong>${finalVal} 번</strong> 당첨!`;
+              showToast(`발표자: ${finalVal}번 학생`);
+            }
+          }, 60);
+        });
+      }
+
+      // --- Quick Memo & Clipboard ---
+      function initQuickMemo() {
+        quickMemoInput.value = quickMemo;
+        quickMemoInput.addEventListener('input', () => {
+          quickMemo = quickMemoInput.value;
+          localStorage.setItem('edutask_quickmemo', quickMemo);
+        });
+
+        copyMemoBtn.addEventListener('click', () => {
+          if (!quickMemoInput.value.trim()) {
+            showToast('복사할 메모 내용이 없습니다.');
+            return;
+          }
+          navigator.clipboard.writeText(quickMemoInput.value).then(() => {
+            showToast('📋 조·종례 메모가 클립보드에 복사되었습니다.');
+          }).catch(() => {
+            showToast('클립보드 복사 실패');
+          });
+        });
+      }
+
+      // --- Task Filtering, Sorting & Rendering ---
+      function filterAndSortTasks() {
+        return tasks.filter(task => {
+          // Status filter
+          if (currentFilterStatus === 'pending' && task.completed) return false;
+          if (currentFilterStatus === 'completed' && !task.completed) return false;
+          if (currentFilterStatus === 'starred' && !task.starred) return false;
+          if (currentFilterStatus === 'today') {
+            const todayStr = getOffsetDateString(0);
+            if (task.dueDate !== todayStr) return false;
+          }
+
+          // Category filter
+          if (currentCategory !== 'all' && task.category !== currentCategory) return false;
+
+          // Grade/Target filter
+          if (currentGrade !== 'all') {
+            if (currentGrade === '1학년' && task.target !== '1학년') return false;
+            if (currentGrade === '2학년' && task.target !== '2학년') return false;
+            if (currentGrade === '3학년' && task.target !== '3학년') return false;
+            if (currentGrade === '담임반' && task.target !== '담임반') return false;
+            if (currentGrade === '교무부' && (task.target !== '교무부' && task.target !== '연구부' && task.target !== '학생안전부' && task.target !== '진로진학부')) return false;
+          }
+
+          // Priority filter
+          if (currentPriority !== 'all' && task.priority !== currentPriority) return false;
+
+          // Search Query
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const inTitle = task.title.toLowerCase().includes(q);
+            const inMemo = (task.memo || '').toLowerCase().includes(q);
+            const inTarget = (task.target || '').toLowerCase().includes(q);
+            const inSubtasks = (task.subtasks || []).some(st => st.text.toLowerCase().includes(q));
+            if (!inTitle && !inMemo && !inTarget && !inSubtasks) return false;
+          }
+
+          return true;
+        }).sort((a, b) => {
+          if (currentSort === 'dueDate') {
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
+            return new Date(a.dueDate) - new Date(b.dueDate);
+          } else if (currentSort === 'priority') {
+            const pA = PRIORITIES[a.priority]?.weight || 0;
+            const pB = PRIORITIES[b.priority]?.weight || 0;
+            return pB - pA;
+          } else if (currentSort === 'title') {
+            return a.title.localeCompare(b.title, 'ko');
+          } else {
+            // createdAt
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          }
+        });
+      }
+
+      function updateStats() {
+        const total = tasks.length;
+        const done = tasks.filter(t => t.completed).length;
+        const urgent = tasks.filter(t => !t.completed && (t.priority === 'urgent' || t.dueDate === getOffsetDateString(0))).length;
+        const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        statTotalCount.textContent = total;
+        statDoneCount.textContent = done;
+        statUrgentCount.textContent = urgent;
+        progressPercent.textContent = `${percent}%`;
+        progressBarFill.style.width = `${percent}%`;
+
+        // Tab counts
+        const todayStr = getOffsetDateString(0);
+        document.getElementById('tabCountAll').textContent = total;
+        document.getElementById('tabCountToday').textContent = tasks.filter(t => t.dueDate === todayStr).length;
+        document.getElementById('tabCountPending').textContent = tasks.filter(t => !t.completed).length;
+        document.getElementById('tabCountStarred').textContent = tasks.filter(t => t.starred).length;
+        document.getElementById('tabCountCompleted').textContent = done;
+      }
+
+      function renderTasks() {
+        updateStats();
+        const filtered = filterAndSortTasks();
+
+        if (filtered.length === 0) {
+          taskListContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📝</div>
+              <div class="empty-title">해당 조건의 할 일이 없습니다.</div>
+              <div class="empty-desc">새로운 교무 업무를 등록하거나 상단의 검색/카테고리 필터를 변경해 보세요.</div>
+              <button class="btn btn-primary" id="emptyAddTaskBtn" style="margin-top: 0.5rem;">+ 새 할 일 등록</button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById('emptyAddTaskBtn');
+          if (emptyBtn) emptyBtn.addEventListener('click', openTaskCreateModal);
+          return;
+        }
+
+        taskListContainer.innerHTML = filtered.map(task => {
+          const cat = CATEGORIES[task.category] || CATEGORIES.etc;
+          const prio = PRIORITIES[task.priority] || PRIORITIES.medium;
+          const ddayInfo = calculateDDay(task.dueDate);
+
+          let dueBadgeClass = 'task-due-badge normal';
+          if (ddayInfo.status === 'urgent' && !task.completed) {
+            dueBadgeClass = ddayInfo.text.includes('+') ? 'task-due-badge overdue' : 'task-due-badge today';
+          }
+
+          const hasSubtasks = task.subtasks && task.subtasks.length > 0;
+          const completedSubtasksCount = hasSubtasks ? task.subtasks.filter(st => st.done).length : 0;
+
+          return `
+            <div class="task-card ${task.completed ? 'completed' : ''}" data-task-id="${task.id}">
+              <div class="task-header-row">
+                <div class="task-main-info">
+                  <input type="checkbox" class="task-checkbox" data-action="toggle-complete" ${task.completed ? 'checked' : ''} title="완료 여부 토글">
+                  <div class="task-content-block">
+                    <div class="task-title-row">
+                      <span class="task-title-text" data-action="edit-task" title="클릭하여 수정">${escapeHtml(task.title)}</span>
+                    </div>
+
+                    <div class="task-badges-row">
+                      <span class="badge ${cat.badgeClass}">${cat.icon} ${cat.label}</span>
+                      <span class="badge ${prio.badgeClass}">${prio.label}</span>
+                      ${task.target ? `<span class="badge badge-target">🎯 ${escapeHtml(task.target)}</span>` : ''}
+                      ${task.dueDate ? `
+                        <span class="${dueBadgeClass}" title="마감일: ${task.dueDate}">
+                          📅 ${task.dueDate} (${ddayInfo.text})
+                        </span>
+                      ` : ''}
+                      ${hasSubtasks ? `
+                        <span class="badge badge-target" style="font-family: var(--font-mono);">
+                          ✓ ${completedSubtasksCount}/${task.subtasks.length}
+                        </span>
+                      ` : ''}
+                    </div>
+
+                    ${task.memo ? `<div class="task-memo-preview">${escapeHtml(task.memo)}</div>` : ''}
+
+                    ${hasSubtasks ? `
+                      <div class="subtasks-container">
+                        ${task.subtasks.map(st => `
+                          <label class="subtask-item ${st.done ? 'done' : ''}">
+                            <input type="checkbox" class="subtask-checkbox" data-action="toggle-subtask" data-subtask-id="${st.id}" ${st.done ? 'checked' : ''}>
+                            <span>${escapeHtml(st.text)}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <div class="task-card-actions">
+                  <button class="star-btn ${task.starred ? 'starred' : ''}" data-action="toggle-star" title="${task.starred ? '중요 해제' : '중요 표시'}">
+                    ★
+                  </button>
+                  <button class="icon-action-btn" data-action="edit-task" title="수정">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  </button>
+                  <button class="icon-action-btn delete-btn" data-action="delete-task" title="삭제">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        attachTaskCardHandlers();
+      }
+
+      function attachTaskCardHandlers() {
+        taskListContainer.querySelectorAll('.task-card').forEach(card => {
+          const taskId = card.getAttribute('data-task-id');
+          const task = tasks.find(t => t.id === taskId);
+          if (!task) return;
+
+          // Toggle Complete
+          const completeCb = card.querySelector('[data-action="toggle-complete"]');
+          if (completeCb) {
+            completeCb.addEventListener('change', (e) => {
+              task.completed = e.target.checked;
+              saveData('edutask_tasks', tasks);
+              renderTasks();
+              showToast(task.completed ? '🎉 할 일을 완료했습니다!' : '할 일을 진행 중으로 되돌렸습니다.');
+            });
+          }
+
+          // Toggle Star
+          const starBtn = card.querySelector('[data-action="toggle-star"]');
+          if (starBtn) {
+            starBtn.addEventListener('click', () => {
+              task.starred = !task.starred;
+              saveData('edutask_tasks', tasks);
+              renderTasks();
+              showToast(task.starred ? '⭐ 중요 할 일로 등록되었습니다.' : '중요 표시가 해제되었습니다.');
+            });
+          }
+
+          // Delete Task
+          const deleteBtn = card.querySelector('[data-action="delete-task"]');
+          if (deleteBtn) {
+            deleteBtn.addEventListener('click', () => {
+              if (confirm(`"${task.title}" 항목을 삭제하시겠습니까?`)) {
+                tasks = tasks.filter(t => t.id !== taskId);
+                saveData('edutask_tasks', tasks);
+                renderTasks();
+                showToast('할 일이 삭제되었습니다.');
+              }
+            });
+          }
+
+          // Edit Task
+          card.querySelectorAll('[data-action="edit-task"]').forEach(el => {
+            el.addEventListener('click', () => {
+              openTaskEditModal(task);
+            });
+          });
+
+          // Subtask Toggle
+          card.querySelectorAll('[data-action="toggle-subtask"]').forEach(stCb => {
+            stCb.addEventListener('change', (e) => {
+              const stId = e.target.getAttribute('data-subtask-id');
+              const targetSubtask = (task.subtasks || []).find(st => st.id === stId);
+              if (targetSubtask) {
+                targetSubtask.done = e.target.checked;
+                saveData('edutask_tasks', tasks);
+                renderTasks();
+              }
+            });
+          });
+        });
+      }
+
+      // --- Task Modal Handlers ---
+      function openTaskCreateModal() {
+        modalDialogTitle.textContent = '새 교무 할 일 등록';
+        editTaskId.value = '';
+        taskTitleInput.value = '';
+        taskCategorySelect.value = 'eval';
+        taskPrioritySelect.value = 'medium';
+        taskDueDateInput.value = getOffsetDateString(7);
+        taskTargetSelect.value = '공통';
+        taskMemoInput.value = '';
+        subtaskInputsContainer.innerHTML = '';
+        taskDialog.showModal();
+        taskTitleInput.focus();
+      }
+
+      function openTaskEditModal(task) {
+        modalDialogTitle.textContent = '교무 할 일 수정';
+        editTaskId.value = task.id;
+        taskTitleInput.value = task.title;
+        taskCategorySelect.value = task.category || 'eval';
+        taskPrioritySelect.value = task.priority || 'medium';
+        taskDueDateInput.value = task.dueDate || '';
+        taskTargetSelect.value = task.target || '공통';
+        taskMemoInput.value = task.memo || '';
+
+        subtaskInputsContainer.innerHTML = '';
+        if (task.subtasks && task.subtasks.length > 0) {
+          task.subtasks.forEach(st => {
+            addSubtaskInputField(st.text, st.done, st.id);
+          });
+        }
+
+        taskDialog.showModal();
+        taskTitleInput.focus();
+      }
+
+      function addSubtaskInputField(text = '', done = false, id = null) {
+        const stId = id || 'st-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4);
+        const div = document.createElement('div');
+        div.style.display = 'flex';
+        div.style.gap = '0.4rem';
+        div.style.alignItems = 'center';
+        div.innerHTML = `
+          <input type="text" class="form-input subtask-field-input" data-st-id="${stId}" data-st-done="${done}" value="${escapeHtml(text)}" placeholder="세부 항목 입력..." style="padding: 0.4rem 0.6rem; font-size: 0.8rem;">
+          <button type="button" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.75rem; color: #ef4444;" onclick="this.parentElement.remove()">&times;</button>
+        `;
+        subtaskInputsContainer.appendChild(div);
+      }
+
+      // Quick Templates for High School Teachers
+      const TEMPLATES = {
+        exam: {
+          title: '2학기 1차 지필평가 문항 출제 및 이원목적분류표 제출',
+          category: 'eval',
+          priority: 'urgent',
+          target: '2학년',
+          memo: '선택형/서답형 배점 및 루브릭 준수. 공동출제 교과교사 교차검토 후 교무부 제출.',
+          subtasks: ['문항 및 정답표 출제', '교과협의회 교차검토', '이원목적분류표 결재 상신']
+        },
+        'neis-setk': {
+          title: '담당 교과 과목별 세부능력 및 특기사항(세특) 나이스 기재',
+          category: 'neis',
+          priority: 'high',
+          target: '공통',
+          memo: '학생 개별 수행평가 및 발표 탐구활동 관찰 내용 중심 작성. 1,500 Byte 준수.',
+          subtasks: ['수업 관찰일지 및 발표 보고서 수집', '세특 초안 작성 및 글자수 검사', '나이스 입력 및 최종 검토']
+        },
+        susi: {
+          title: '고3 대입 수시모집 원서접수 지원 대학 상담 및 추천',
+          category: 'career',
+          priority: 'urgent',
+          target: '3학년',
+          memo: '학생부 종합/교과 전형 6개 지원 조합 확정 및 나이스 상담일지 작성.',
+          subtasks: ['학생부 경쟁력 분석', '모의고사 최저 충족 검토', '학부모 동행 상담']
+        },
+        'eval-record': {
+          title: '수행평가 2차 채점표 정리 및 학생 본인 점수 확인',
+          category: 'eval',
+          priority: 'high',
+          target: '1학년',
+          memo: '채점 결과 학생 공개 및 이의신청 기간 운영 후 나이스 성적 입력.',
+          subtasks: ['보고서 채점표 작성', '학생별 점수 확인 및 서명 날인', '이의신청 접수 처리']
+        },
+        counsel: {
+          title: '학부모 상담 주간 일대일 맞춤 진로·학업 상담 실시',
+          category: 'class',
+          priority: 'medium',
+          target: '담임반',
+          memo: '학교생활 적응, 진로 희망, 성적 향상 방안 상담 및 상담일지 작성.',
+          subtasks: ['상담 일정표 배부 및 조율', '상담 일지 작성 및 나이스 등록']
+        },
+        doc: {
+          title: '교무부 사업 기안문 작성 및 내부결재 상신 (K-에듀파인)',
+          category: 'admin',
+          priority: 'medium',
+          target: '교무부',
+          memo: '사업 계획서 첨부 및 예산 집행 품의 연계.',
+          subtasks: ['기안문 작성', '관련 서류 첨부', '결재선 지정 및 상신']
+        }
+      };
+
+      function applyTemplate(key) {
+        const tmpl = TEMPLATES[key];
+        if (!tmpl) return;
+        taskTitleInput.value = tmpl.title;
+        taskCategorySelect.value = tmpl.category;
+        taskPrioritySelect.value = tmpl.priority;
+        taskTargetSelect.value = tmpl.target;
+        taskMemoInput.value = tmpl.memo;
+
+        subtaskInputsContainer.innerHTML = '';
+        if (tmpl.subtasks) {
+          tmpl.subtasks.forEach(txt => addSubtaskInputField(txt, false));
+        }
+      }
+
+      // --- Event Listeners Setup ---
+      function attachEventListeners() {
+        // Keyboard Shortcuts
+        window.addEventListener('keydown', (e) => {
+          const isInputFocused = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+          if (isInputFocused && e.key !== 'Escape') return;
+
+          if (e.key === 'n' || e.key === 'N') {
+            e.preventDefault();
+            openTaskCreateModal();
+          } else if (e.key === '/') {
+            e.preventDefault();
+            taskSearchInput.focus();
+          } else if (e.key === 'd' || e.key === 'D') {
+            e.preventDefault();
+            toggleTheme();
+          } else if (e.key === 'p' || e.key === 'P') {
+            if (!e.ctrlKey && !e.metaKey) {
+              e.preventDefault();
+              window.print();
+            }
+          }
+        });
+
+        // Theme Toggle
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Print
+        printBtn.addEventListener('click', () => window.print());
+
+        // New Task Button
+        openNewTaskBtn.addEventListener('click', openTaskCreateModal);
+        closeTaskDialogBtn.addEventListener('click', () => taskDialog.close());
+        cancelTaskDialogBtn.addEventListener('click', () => taskDialog.close());
+        addSubtaskFieldBtn.addEventListener('click', () => addSubtaskInputField());
+
+        // Template buttons
+        document.querySelectorAll('.template-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tmplKey = btn.getAttribute('data-tmpl');
+            applyTemplate(tmplKey);
+          });
+        });
+
+        // Task Form Submit
+        taskForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = taskTitleInput.value.trim();
+          if (!title) return;
+
+          const id = editTaskId.value;
+          const subtaskElements = subtaskInputsContainer.querySelectorAll('.subtask-field-input');
+          const subtasks = Array.from(subtaskElements).map(input => ({
+            id: input.getAttribute('data-st-id'),
+            text: input.value.trim(),
+            done: input.getAttribute('data-st-done') === 'true'
+          })).filter(st => st.text.length > 0);
+
+          if (id) {
+            // Edit existing
+            const targetTask = tasks.find(t => t.id === id);
+            if (targetTask) {
+              targetTask.title = title;
+              targetTask.category = taskCategorySelect.value;
+              targetTask.priority = taskPrioritySelect.value;
+              targetTask.dueDate = taskDueDateInput.value;
+              targetTask.target = taskTargetSelect.value;
+              targetTask.memo = taskMemoInput.value.trim();
+              targetTask.subtasks = subtasks;
+            }
+            showToast('✅ 할 일이 수정되었습니다.');
+          } else {
+            // Create new
+            const newTask = {
+              id: 'task-' + Date.now(),
+              title: title,
+              category: taskCategorySelect.value,
+              priority: taskPrioritySelect.value,
+              dueDate: taskDueDateInput.value,
+              target: taskTargetSelect.value,
+              memo: taskMemoInput.value.trim(),
+              starred: false,
+              completed: false,
+              subtasks: subtasks,
+              createdAt: new Date().toISOString()
+            };
+            tasks.unshift(newTask);
+            showToast('✨ 새 할 일이 등록되었습니다.');
+          }
+
+          saveData('edutask_tasks', tasks);
+          taskDialog.close();
+          renderTasks();
+        });
+
+        // D-Day Modal Handlers
+        openAddDDayBtn.addEventListener('click', () => {
+          ddayTitleInput.value = '';
+          ddayDateInput.value = getOffsetDateString(14);
+          ddayDialog.showModal();
+        });
+        closeDDayDialogBtn.addEventListener('click', () => ddayDialog.close());
+        cancelDDayDialogBtn.addEventListener('click', () => ddayDialog.close());
+
+        ddayForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = ddayTitleInput.value.trim();
+          const date = ddayDateInput.value;
+          if (!title || !date) return;
+
+          ddays.push({
+            id: 'dd-' + Date.now(),
+            title: title,
+            date: date
+          });
+          saveData('edutask_ddays', ddays);
+          ddayDialog.close();
+          renderDDays();
+          showToast('📌 새 D-Day가 등록되었습니다.');
+        });
+
+        // Timetable Modal Handlers
+        editTimetableBtn.addEventListener('click', () => {
+          timetableEditList.innerHTML = timetable.map(item => `
+            <div style="display: grid; grid-template-columns: 60px 1fr 1fr; gap: 0.5rem; align-items: center;">
+              <span style="font-weight: 700; font-size: 0.85rem;">${item.period}교시</span>
+              <input type="text" class="form-input tt-subject" data-period="${item.period}" value="${escapeHtml(item.subject)}" placeholder="과목명">
+              <input type="text" class="form-input tt-room" data-period="${item.period}" value="${escapeHtml(item.classroom)}" placeholder="교실/장소">
+            </div>
+          `).join('');
+          timetableDialog.showModal();
+        });
+        closeTimetableDialogBtn.addEventListener('click', () => timetableDialog.close());
+        cancelTimetableDialogBtn.addEventListener('click', () => timetableDialog.close());
+
+        timetableForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const subjectInputs = timetableEditList.querySelectorAll('.tt-subject');
+          const roomInputs = timetableEditList.querySelectorAll('.tt-room');
+
+          timetable = Array.from(subjectInputs).map((input, idx) => {
+            const period = idx + 1;
+            const sub = input.value.trim() || '공강';
+            const room = roomInputs[idx].value.trim() || '교무실';
+            return { period, subject: sub, classroom: room, time: DEFAULT_TIMETABLE[idx]?.time || '' };
+          });
+
+          saveData('edutask_timetable', timetable);
+          timetableDialog.close();
+          renderTimetable();
+          showToast('📅 시간표가 저장되었습니다.');
+        });
+
+        // Routine Reset
+        resetRoutineBtn.addEventListener('click', () => {
+          routines.forEach(r => r.done = false);
+          saveData('edutask_routines', routines);
+          renderRoutines();
+          showToast('교무 일일 루틴이 초기화되었습니다.');
+        });
+
+        // Random Picker
+        initRandomPicker();
+
+        // Search & Filter Listeners
+        taskSearchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderTasks();
+        });
+
+        gradeFilterSelect.addEventListener('change', (e) => {
+          currentGrade = e.target.value;
+          renderTasks();
+        });
+
+        priorityFilterSelect.addEventListener('change', (e) => {
+          currentPriority = e.target.value;
+          renderTasks();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+          currentSort = e.target.value;
+          renderTasks();
+        });
+
+        // Status Tabs
+        statusTabs.querySelectorAll('.status-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            statusTabs.querySelectorAll('.status-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentFilterStatus = tab.getAttribute('data-status');
+            renderTasks();
+          });
+        });
+
+        // Category Chips
+        categoryChips.querySelectorAll('.cat-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            categoryChips.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentCategory = chip.getAttribute('data-category');
+            renderTasks();
+          });
+        });
+
+        // Backup & Restore Handlers
+        openExportModalBtn.addEventListener('click', () => exportModal.showModal());
+        closeExportModalBtn.addEventListener('click', () => exportModal.close());
+        cancelExportModalBtn.addEventListener('click', () => exportModal.close());
+
+        downloadBackupBtn.addEventListener('click', () => {
+          const exportData = {
+            version: '1.0',
+            exportedAt: new Date().toISOString(),
+            tasks,
+            ddays,
+            timetable,
+            routines,
+            quickMemo
+          };
+          const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `edutask_backup_${dateStr}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('📥 백업 JSON 파일이 다운로드되었습니다.');
+        });
+
+        importJsonInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function (event) {
+            try {
+              const data = JSON.parse(event.target.result);
+              if (data.tasks) {
+                tasks = data.tasks;
+                saveData('edutask_tasks', tasks);
+              }
+              if (data.ddays) {
+                ddays = data.ddays;
+                saveData('edutask_ddays', ddays);
+              }
+              if (data.timetable) {
+                timetable = data.timetable;
+                saveData('edutask_timetable', timetable);
+              }
+              if (data.routines) {
+                routines = data.routines;
+                saveData('edutask_routines', routines);
+              }
+              if (data.quickMemo) {
+                quickMemo = data.quickMemo;
+                localStorage.setItem('edutask_quickmemo', quickMemo);
+                quickMemoInput.value = quickMemo;
+              }
+
+              renderDDays();
+              renderTimetable();
+              renderRoutines();
+              renderTasks();
+              exportModal.close();
+              showToast('🎉 백업 데이터를 성공적으로 복원했습니다!');
+            } catch (err) {
+              alert('올바른 백업 JSON 파일 형식이 아닙니다.');
+            }
+          };
+          reader.readAsText(file);
+          importJsonInput.value = '';
+        });
+
+        resetSampleDataBtn.addEventListener('click', () => {
+          if (confirm('현재 등록된 모든 할 일과 설정이 고등학교 교사용 기본 샘플 데이터로 복구됩니다. 계속하시겠습니까?')) {
+            tasks = JSON.parse(JSON.stringify(SAMPLE_TASKS));
+            ddays = JSON.parse(JSON.stringify(SAMPLE_DDAYS));
+            timetable = JSON.parse(JSON.stringify(DEFAULT_TIMETABLE));
+            routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
+            saveData('edutask_tasks', tasks);
+            saveData('edutask_ddays', ddays);
+            saveData('edutask_timetable', timetable);
+            saveData('edutask_routines', routines);
+            renderDDays();
+            renderTimetable();
+            renderRoutines();
+            renderTasks();
+            exportModal.close();
+            showToast('기본 샘플 데이터로 복구 완료되었습니다.');
+          }
+        });
+
+        // Help Modal Handlers
+        helpModalBtn.addEventListener('click', () => helpDialog.showModal());
+        closeHelpDialogBtn.addEventListener('click', () => helpDialog.close());
+        confirmHelpDialogBtn.addEventListener('click', () => helpDialog.close());
+
+        // Close modal when clicking on backdrop
+        [taskDialog, ddayDialog, timetableDialog, exportModal, helpDialog].forEach(dlg => {
+          dlg.addEventListener('click', (e) => {
+            const rect = dlg.getBoundingClientRect();
+            const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+              rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
+            if (!isInDialog) {
+              dlg.close();
+            }
+          });
+        });
+      }
+
+      // Utility HTML escaper
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Start application
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
